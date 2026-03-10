@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scanner Serveur - Le Bistrot Paris</title>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background: #1a1a1a; color: white; text-align: center; padding: 20px; }
+        #reader { width: 100%; max-width: 400px; margin: auto; border-radius: 20px; overflow: hidden; border: 2px solid #ff7675 !important; }
+        h1 { font-size: 20px; margin-bottom: 20px; color: #ff7675; }
+        .status { margin-top: 20px; padding: 15px; border-radius: 10px; background: #333; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <h1>📸 SCANNER UN CLIENT</h1>
+    <div id="reader"></div>
+    <div id="status" class="status">Prêt à scanner...</div>
+
+    <script>
+        function onScanSuccess(decodedText) {
+            document.getElementById('status').innerText = "Client détecté ! Validation...";
+            document.getElementById('status').style.background = "#10b981";
+            // On envoie l'email vers la page de validation
+            window.location.href = "valider.html?email=" + encodeURIComponent(decodedText);
+        }
+
+        let html5QrcodeScanner = new Html5QrcodeScanner("reader", { fps: 10, qrbox: 250 });
+        html5QrcodeScanner.render(onScanSuccess);
+    </script>
+</body>
+</html>
