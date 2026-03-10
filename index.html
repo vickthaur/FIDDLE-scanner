@@ -22,8 +22,12 @@
         function onScanSuccess(decodedText) {
             document.getElementById('status').innerText = "Client détecté ! Validation...";
             document.getElementById('status').style.background = "#10b981";
-            // On envoie l'email vers la page de validation
-            window.location.href = "valider.html?email=" + encodeURIComponent(decodedText);
+            
+            // --- REDIRECTION VERS INDEX.HTML ---
+            // On envoie le résultat du scan vers ta page de validation (index.html)
+            const urlValidation = "https://vickthaur.github.io/FIDDLE-valider/index.html?email=" + encodeURIComponent(decodedText);
+            
+            window.location.href = urlValidation;
         }
 
         let html5QrcodeScanner = new Html5QrcodeScanner("reader", { fps: 10, qrbox: 250 });
